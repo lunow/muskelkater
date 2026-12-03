@@ -27,6 +27,10 @@
   .legend .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: -4px; }
   .legend .m1 { background: var(--muscle); } .legend .m2 { background: var(--muscle-2); }
   .legend .glow { color: var(--muted); flex-basis: 100%; }
+  .field { display: grid; gap: 6px; } .flabel { font: 500 13px/1.2 var(--sans); color: var(--text); }
+  .seg { display: flex; gap: 4px; padding: 4px; background: var(--raised); border-radius: 10px; }
+  .panel .seg button { height: 30px; border: 0; background: none; border-radius: 7px; color: var(--text-2); font: 500 13px var(--sans); }
+  .panel .seg button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); }
   .fig2d { aspect-ratio: 1; background: var(--card); border-radius: 12px; border: 1px solid var(--line); }
   .fig2d-cap { font: 400 12px/1 var(--mono); color: var(--muted); }
   #stage { position: relative; border-radius: 12px; overflow: hidden; min-height: 360px; border: 1px solid var(--line); }
@@ -50,6 +54,7 @@
     <p>A Jolt Physics body: joint motors act as muscles and pull toward the 2D animation's pose, while gravity, momentum, joint limits and contact come from the simulation. Legs and arms carry the body weight; the assist only keeps balance.</p>
     <p class="legend"><span class="sw m1"></span>Primary <span class="sw m2"></span>Secondary <span class="glow">brighter = working hardest right now</span></p>
     <label>Exercise <select id="ex"></select></label>
+    <div class="field"><span class="flabel">Style</span><div class="seg" id="style" role="group" aria-label="Drawing style"><button type="button" data-style="sketch" class="on">Sketch</button><button type="button" data-style="solid">Solid</button></div></div>
     <label><span class="row">Muscle strength <output id="strength-v">260 N·m</output></span><input id="strength" type="range" min="0" max="600" step="10" value="260"></label>
     <label><span class="row">Balance assist <output id="assist-v">100 %</output></span><input id="assist" type="range" min="0" max="100" step="5" value="100"></label>
     <label><span class="row">Speed <output id="speed-v">1.00×</output></span><input id="speed" type="range" min="0.1" max="2" step="0.05" value="1"></label>
@@ -66,6 +71,6 @@
 <script src="js/data-more-3.js"></script>
 <script src="js/data-warm.js"></script>
 <script src="js/figure.js"></script>
-<script type="module" src="js/lab3d.js?v=19"></script>
+<script type="module" src="js/lab3d.js?v=21"></script>
 </body>
 </html>
