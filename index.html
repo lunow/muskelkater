@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muskelkater</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap" id="app">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2.2" class="b-head"/><path d="M14 8l-3.5 6" class="b-ink"/><path d="M10.5 14l4.5 2.5" class="b-mus"/><path d="M15 16.5l-2 5.5M10.5 14l-4 6M13 10l5 1.5M13 10l-5-1.5" class="b-ink"/></svg><span>Muskelkater</span></div>
+    <nav class="topnav" aria-label="Main"><button class="navlink" id="nav-setup" type="button">Build</button><button class="navlink" id="nav-lib" type="button">Exercise library</button></nav>
+  </header>
+
+  <!-- SETUP -->
+  <main id="view-setup" class="setup">
+    <div class="setup-main">
+      <h1 class="hero">Build today's session</h1>
+      <p class="lede">Pick your equipment, focus, goal and time. You get a warm-up, a main block and a stretch, timed and coached through to the last second.</p>
+
+      <section class="step" aria-labelledby="h-eq">
+        <div class="step-n">01</div>
+        <div class="step-body">
+          <h2 id="h-eq">Equipment</h2>
+          <div class="eq-grid" id="eq-grid">
+            <div class="eq on locked"><div class="eq-ic" data-ic="bw"></div><div class="eq-t"><b>Bodyweight</b><small>Always included</small></div></div>
+            <button class="eq" data-eq="rings" type="button" id="eq-rings"><div class="eq-ic" data-ic="rings"></div><div class="eq-t"><b>Gymnastic rings</b><small>Rows, dips, curls</small></div><span class="eq-check" aria-hidden="true"></span></button>
+            <button class="eq" data-eq="band" type="button" id="eq-band"><div class="eq-ic" data-ic="band"></div><div class="eq-t"><b>Resistance bands</b><small>Door anchor and loop</small></div><span class="eq-check" aria-hidden="true"></span></button>
+            <div class="eq kbtile" id="eq-kb"><div class="eq-ic" data-ic="kb"></div><div class="eq-t"><b>Kettlebells</b><div class="kgs" role="group" aria-label="Kettlebell weights"><button type="button" data-kg="8" id="kg8">8 kg</button><button type="button" data-kg="12" id="kg12">12 kg</button><button type="button" data-kg="16" id="kg16">16 kg</button></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-focus">
+        <div class="step-n">02</div>
+        <div class="step-body">
+          <h2 id="h-focus">Focus</h2>
+          <div class="chips" id="regions"></div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-goal">
+        <div class="step-n">03</div>
+        <div class="step-body">
+          <h2 id="h-goal">Goal</h2>
+          <div class="goals" id="goals"></div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-format" id="step-format">
+        <div class="step-n">04</div>
+        <div class="step-body">
+          <h2 id="h-format">Training format</h2>
+          <div class="formats" id="formats"></div>
+          <p class="step-note" id="format-note" hidden>Mobility and recovery runs as one continuous flow, so there is no format to choose.</p>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="h-time">
+        <div class="step-n">05</div>
+        <div class="step-body">
+          <h2 id="h-time">Time</h2>
+          <div class="timeset">
+            <div class="seg-ctrl" id="minutes-quick" role="group" aria-label="Quick durations"></div>
+            <label class="slider"><input type="range" id="minutes" min="10" max="90" step="5" value="30" aria-label="Training time in minutes"><span><b id="min-val">30</b> min</span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Session preview">
+      <div class="sum-fig" id="sum-fig"></div>
+      <div class="sum-body">
+        <div class="sum-title" id="sum-title"></div>
+        <div class="sum-sub" id="sum-sub"></div>
+        <div class="split" id="split-setup"></div>
+        <dl class="sum-list" id="sum-list"></dl>
+        <button class="btn primary big" id="build" type="button">Build session</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- PLAN -->
+  <main id="view-plan" hidden>
+    <div class="plan-head">
+      <div class="plan-title-wrap">
+        <div class="meta-line" id="plan-eyebrow"></div>
+        <h1 class="title" id="plan-title"></h1>
+        <div class="tags" id="plan-tags"></div>
+      </div>
+      <div class="plan-actions">
+        <button class="btn primary big" id="start" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" class="fill"/></svg>Start session</button>
+        <div class="row">
+          <button class="btn" id="shuffle" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/></svg>Shuffle</button>
+          <button class="btn" id="edit" type="button">Edit setup</button>
+        </div>
+      </div>
+    </div>
+    <div class="split wide" id="split-plan"></div>
+    <details class="why" id="why"><summary>Why this plan works</summary><ul id="why-list"></ul></details>
+    <div id="plan-phases"></div>
+  </main>
+
+  <!-- LIBRARY -->
+  <main id="view-lib" hidden>
+    <h1 class="title">Exercise library</h1>
+    <p class="lede">Every movement the planner can choose from. Coral marks the muscles doing the work.</p>
+    <div class="chips" id="lib-filter"></div>
+    <div class="lib-grid" id="lib-grid"></div>
+  </main>
+</div>
+
+<!-- 3D VIEWER -->
+<div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-labelledby="vm-name">
+  <div class="vm-card">
+    <div class="vm-stage" id="vm-stage"><p class="vm-hint" id="vm-hint">Drag to turn the figure · double-click to reset</p></div>
+    <div class="vm-side">
+      <div class="meta-line" id="vm-eq"></div>
+      <h2 class="title" id="vm-name"></h2>
+      <p class="vm-how" id="vm-how"></p>
+      <h3>Three things to watch</h3>
+      <ol id="vm-cues"></ol>
+      <h3>Muscles trained</h3>
+      <div id="vm-map"></div>
+    </div>
+    <button class="iconbtn vm-close" id="vm-close" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<section class="player" id="player" hidden aria-label="Training player">
+  <header class="pl-top">
+    <button class="btn small" id="pl-exit" type="button">End</button>
+    <div class="pl-progress">
+      <div class="pl-phl"><span data-ph="warm">Warm-up</span><span data-ph="main">Training</span><span data-ph="cool">Stretch</span></div>
+      <div class="pl-bar" id="pl-bar"><span class="pb warm"><i></i></span><span class="pb main"><i></i></span><span class="pb cool"><i></i></span></div>
+    </div>
+    <div class="pl-total"><b id="pl-remain">0:00</b><small>left</small></div>
+  </header>
+  <div class="pl-grid">
+    <div class="pl-stage">
+      <svg class="pl-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" class="track"/><circle cx="50" cy="50" r="48" class="prog" id="pl-ringprog" pathLength="100"/></svg>
+      <div class="pl-fig" id="pl-fig"></div>
+      <div class="pl-badge" id="pl-badge"></div>
+    </div>
+    <div class="pl-info">
+      <div class="pl-kicker" id="pl-kicker"></div>
+      <h2 class="pl-name" id="pl-name"></h2>
+      <div class="pl-sub" id="pl-sub"></div>
+      <div class="pl-time" id="pl-time" role="timer" aria-live="off" title="Tap to pause">0:00</div>
+      <div class="pl-target" id="pl-target"></div>
+      <div class="pl-ctrl">
+        <button class="cbtn" id="pl-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20" class="fill"/><line x1="5" x2="5" y1="19" y2="5"/></svg></button>
+        <button class="cbtn play" id="pl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" id="pl-play-ic"></svg></button>
+        <button class="cbtn" id="pl-next" type="button" aria-label="Skip"><svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" class="fill"/><line x1="19" x2="19" y1="5" y2="19"/></svg></button>
+      </div>
+      <p class="pl-hint" id="pl-hint" hidden>Drag the figure to turn it · double-click resets the view</p>
+      <div class="pl-toggles">
+        <label class="switch"><input type="checkbox" id="opt-beep" checked><span></span>Beeps</label>
+        <label class="switch"><input type="checkbox" id="opt-voice" checked><span></span>Voice coach</label>
+      </div>
+    </div>
+    <div class="pl-cues card">
+      <h3>Three things to watch</h3>
+      <ol id="pl-cues"></ol>
+      <p class="pl-how" id="pl-how"></p>
+    </div>
+    <div class="pl-muscles card">
+      <h3>Muscles trained</h3>
+      <div class="pl-mapwrap"><div id="pl-map"></div><div class="mchips" id="pl-mchips"></div></div>
+    </div>
+  </div>
+  <div class="pl-done" id="pl-done" hidden>
+    <div class="done-card">
+      <div class="meta-line">Session complete</div>
+      <h2 class="title">Gut gemacht</h2>
+      <p id="done-stats" class="done-stats"></p>
+      <p class="muted">If the session was new to you, expect some Muskelkater in 24 to 72 hours. Sleep, protein and an easy walk tomorrow help.</p>
+      <button class="btn primary big" id="done-back" type="button">Back to plan</button>
+    </div>
+  </div>
+</section>
+
+<script src="js/data.js"></script>
+<script src="js/data-more-1.js"></script>
+<script src="js/data-more-2.js"></script>
+<script src="js/data-more-3.js"></script>
+<script src="js/data-warm.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/illustrate.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
