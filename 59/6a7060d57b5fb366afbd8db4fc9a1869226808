@@ -1,0 +1,41 @@
+index.html
+  s_9738e866c1eed1::t_0f6afd3b77b596 1-199
+js/app.js
+  s_9738e866c1eed1::t_686d44210917d8 1-389
+js/data-more-1.js
+  s_9738e866c1eed1::t_2a9f3953109368 1-160
+js/data-more-2.js
+  s_9738e866c1eed1::t_df6ab653d08bfb 1-90
+js/data-more-3.js
+  s_9738e866c1eed1::t_5a63294ba5f066 1-67
+js/data-warm.js
+  s_9738e866c1eed1::t_c2b4a3eb771188 1-62
+js/data.js
+  s_9738e866c1eed1::t_bf3f2f45fef8ed 1-393
+js/figure.js
+  s_9738e866c1eed1::t_d2598e4e9db571 1-408
+js/illustrate.js
+  s_9738e866c1eed1::t_4c05f645aab050 1-402
+js/planner.js
+  s_9738e866c1eed1::t_acba47a266d3ee 1-364
+styles.css
+  s_9738e866c1eed1::t_76470a5225338a 1-355
+.gitignore
+  s_9738e866c1eed1::t_a50129201a2937 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "596a7060d57b5fb366afbd8db4fc9a1869226808",
+  "prompts": {},
+  "sessions": {
+    "s_9738e866c1eed1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dde33d1c-83d9-478e-a9a3-bb7d235648a8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Paul Lunow <paul.lunow@ventionteams.com>"
+    }
+  }
+}
