@@ -1,0 +1,23 @@
+js/lab3d-body.js
+  s_0f6b7a98a8e0e6::t_aa18db454c3a16 1-201
+js/lab3d.js
+  s_0f6b7a98a8e0e6::t_13b59d4d6bba2a 1-524
+lab3d.html
+  s_0f6b7a98a8e0e6::t_1080ef01d912a5 1-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "336140782d2b6b3c435e3aba25b1cd32a4508569",
+  "prompts": {},
+  "sessions": {
+    "s_0f6b7a98a8e0e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85b78b53-a07f-4f24-99b2-c3e287eb8041",
+        "model": "unknown"
+      },
+      "human_author": "Paul Lunow <paul.lunow@ventionteams.com>"
+    }
+  }
+}
