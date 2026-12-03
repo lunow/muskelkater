@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muskelkater 3D lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { margin: 0; }
+  .lab { display: grid; grid-template-columns: 300px 1fr; gap: 16px; padding: 16px; height: 100dvh; box-sizing: border-box; }
+  .panel { display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+  .panel h1 { font: 600 20px/1.2 var(--sans); margin: 0; color: var(--text); }
+  .panel p { margin: 0; color: var(--text-2); font: 400 14px/1.45 var(--sans); }
+  .panel label { display: grid; gap: 6px; font: 500 13px/1.2 var(--sans); color: var(--text); }
+  .panel .row { display: flex; justify-content: space-between; }
+  .panel output { font: 400 13px/1 var(--mono); color: var(--muted); }
+  .panel select, .panel input[type=range] { width: 100%; }
+  .panel select { height: 36px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); padding: 0 8px; font: 400 14px var(--sans); }
+  .panel .btns { display: flex; gap: 8px; }
+  .panel button { flex: 1; height: 36px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--text); font: 500 14px var(--sans); cursor: pointer; }
+  .panel button:hover { background: var(--raised); }
+  .panel .check { display: flex; align-items: center; gap: 8px; }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 400 12px/1.3 var(--sans) !important; }
+  .legend .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: -4px; }
+  .legend .m1 { background: var(--muscle); } .legend .m2 { background: var(--muscle-2); }
+  .legend .glow { color: var(--muted); flex-basis: 100%; }
+  .fig2d { aspect-ratio: 1; background: var(--card); border-radius: 12px; border: 1px solid var(--line); }
+  .fig2d-cap { font: 400 12px/1 var(--mono); color: var(--muted); }
+  #stage { position: relative; border-radius: 12px; overflow: hidden; min-height: 360px; border: 1px solid var(--line); }
+  #stage canvas { display: block; }
+  #status { position: absolute; inset: 0; display: grid; place-items: center; font: 400 14px var(--mono); color: var(--muted); pointer-events: none; }
+  #status:empty { display: none; }
+  @media (max-width: 760px) { .lab { grid-template-columns: 1fr; height: auto; } #stage { height: 70vh; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "jolt": "https://cdn.jsdelivr.net/npm/jolt-physics@1.1.1/dist/jolt-physics.wasm-compat.js"
+} }
+</script>
+</head>
+<body>
+<div class="lab">
+  <aside class="panel">
+    <h1>3D lab <span class="fig2d-cap">experiment</span></h1>
+    <p>A Jolt Physics body: joint motors act as muscles and pull toward the 2D animation's pose, while gravity, momentum, joint limits and contact come from the simulation. Legs and arms carry the body weight; the assist only keeps balance.</p>
+    <p class="legend"><span class="sw m1"></span>Primary <span class="sw m2"></span>Secondary <span class="glow">brighter = working hardest right now</span></p>
+    <label>Exercise <select id="ex"></select></label>
+    <label><span class="row">Muscle strength <output id="strength-v">260 N·m</output></span><input id="strength" type="range" min="0" max="600" step="10" value="260"></label>
+    <label><span class="row">Balance assist <output id="assist-v">100 %</output></span><input id="assist" type="range" min="0" max="100" step="5" value="100"></label>
+    <label><span class="row">Speed <output id="speed-v">1.00×</output></span><input id="speed" type="range" min="0.1" max="2" step="0.05" value="1"></label>
+    <label class="check"><input id="ghost" type="checkbox"> Show target skeleton</label>
+    <div class="btns"><button id="drop" type="button">Go limp</button><button id="reset" type="button">Reset</button></div>
+    <div class="fig2d" id="fig2d"></div>
+    <span class="fig2d-cap">2D reference (<span id="view"></span>)</span>
+  </aside>
+  <main id="stage"><div id="status"></div></main>
+</div>
+<script src="js/data.js"></script>
+<script src="js/data-more-1.js"></script>
+<script src="js/data-more-2.js"></script>
+<script src="js/data-more-3.js"></script>
+<script src="js/data-warm.js"></script>
+<script src="js/figure.js"></script>
+<script type="module" src="js/lab3d.js?v=19"></script>
+</body>
+</html>
