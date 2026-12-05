@@ -1,0 +1,29 @@
+index.html
+  s_0f6b7a98a8e0e6::t_b701a740e4c4b4 12-18,203,206
+js/figure3d-shim.js
+  s_0f6b7a98a8e0e6::t_ea88d121461d82 1-27
+js/figure3d.js
+  s_0f6b7a98a8e0e6::t_e4c5d0a5f4636e 1-242
+js/lab3d.js
+  s_0f6b7a98a8e0e6::t_a213b7355f3ef7 1-2,7-8,113,117-118,126,136-138,140,142,144-145,147-148,151-152,154,161-162,167,171-173,176-178,180,185,209
+js/rig3d.js
+  s_0f6b7a98a8e0e6::t_e28b09cda0499f 1-426
+lab3d.html
+  s_0f6b7a98a8e0e6::t_4d4c5113a8a0ee 74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1184ca3e5cbb646f65906acff2b189a4aa7de03a",
+  "prompts": {},
+  "sessions": {
+    "s_0f6b7a98a8e0e6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85b78b53-a07f-4f24-99b2-c3e287eb8041",
+        "model": "unknown"
+      },
+      "human_author": "Paul Lunow <paul.lunow@ventionteams.com>"
+    }
+  }
+}
